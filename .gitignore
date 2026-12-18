@@ -1,0 +1,8 @@
+.DS_Store
+.vercel
+node_modules
+ALTA- BRAND IDENTITY/
+*.key
+*.pdf
+*.docx
+assets/alta-logo.png
