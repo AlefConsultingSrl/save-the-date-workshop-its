@@ -1,0 +1,22 @@
+export const eventConfig = {
+  eyebrow: "Workshop 21-01-27",
+  eventName: "Workshop filiera informatica",
+  title: "Quale profilo per il nuovo ITS della filiera informatica?",
+  subtitle:
+    "Workshop per raccogliere idee e punti di vista, allo scopo di rendere più innovativa l’offerta formativa di Mobilita",
+  dateFull: "21.01.2027",
+  location: "Luogo da definire",
+  welcome: "9.30",
+  start: "10.00",
+  end: "16.30",
+  lunch: "Pranzo offerto",
+  startISO: "2027-01-21T09:30:00",
+  endISO: "2027-01-21T16:30:00",
+  rsvpUrl: "",
+  contactName: "Point of contact",
+  contactEmail: "",
+  contactPhone: "",
+  promoters: "Mobilita Academy",
+} as const;
+
+export type EventConfig = typeof eventConfig;

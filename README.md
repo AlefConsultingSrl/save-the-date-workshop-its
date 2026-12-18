@@ -1,24 +1,18 @@
 # Save the Date — Workshop ITS filiera informatica
 
-Pagina web statica da condividere via email.
+Next.js + Tailwind, tipografia ALTA (Hagrid), colori Mobilita.
 
-## Aggiornare i contenuti
-
-Modifica solo [`config.js`](config.js):
-
-- `location` — oggi: «Luogo da definire»
-- `rsvpUrl` — link conferma presenza
-- `contactName` / `contactEmail` / `contactPhone`
-- `promoters`
-
-## Sviluppo locale
-
-Apri `index.html` nel browser, oppure:
+## Sviluppo
 
 ```bash
-npx serve .
+npm install
+npm run dev
 ```
+
+## Contenuti
+
+Modifica [`lib/config.ts`](lib/config.ts) (luogo, RSVP, contatto, promotori).
 
 ## Deploy
 
-Push su GitHub → Vercel (root directory = questa cartella).
+Solo su richiesta esplicita: build Vercel dal repo GitHub.

@@ -1,0 +1,121 @@
+import { CalendarButton } from "@/components/CalendarButton";
+import { LogoSitePreview } from "@/components/LogoSitePreview";
+import { eventConfig } from "@/lib/config";
+
+function contactLine() {
+  return (
+    [eventConfig.contactName, eventConfig.contactEmail, eventConfig.contactPhone]
+      .filter(Boolean)
+      .join(" · ") || "Da definire"
+  );
+}
+
+export function SaveTheDatePage() {
+  const agenda = [
+    { label: "Welcome coffee", value: eventConfig.welcome },
+    { label: "Inizio dei lavori", value: eventConfig.start },
+    { label: "", value: eventConfig.lunch },
+    { label: "Conclusione", value: eventConfig.end },
+  ];
+
+  const rsvpDisabled = !eventConfig.rsvpUrl;
+
+  return (
+    <div className="page">
+      <h1 className="date">{eventConfig.dateFull}</h1>
+
+      <h2 className="title">{eventConfig.title}</h2>
+
+      <p className="subtitle">{eventConfig.subtitle}</p>
+
+      <section className="details" aria-label="Dettagli evento">
+        <p className="value location-line">
+          <svg
+            className="location-icon"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill="currentColor"
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+            />
+          </svg>
+          <span>{eventConfig.location}</span>
+        </p>
+      </section>
+
+      <section className="agenda" aria-labelledby="agenda-heading">
+        <h2 id="agenda-heading" className="section-title agenda-heading">
+          <svg
+            className="agenda-icon"
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill="currentColor"
+              d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2zM7 12h5v5H7v-5z"
+            />
+          </svg>
+          Agenda
+        </h2>
+        {agenda.map((item) => (
+          <p key={item.value + item.label} className="detail">
+            <span className={item.label ? "value" : "label agenda-solo"}>
+              {item.value}
+            </span>
+            {item.label ? (
+              <>
+                <span className="agenda-dash" aria-hidden="true">
+                  —
+                </span>
+                <span className="label">{item.label}</span>
+              </>
+            ) : null}
+          </p>
+        ))}
+      </section>
+
+      <div className="actions">
+        {rsvpDisabled ? (
+          <span
+            className="btn btn-primary is-disabled"
+            aria-disabled="true"
+            title="Link di conferma in arrivo"
+          >
+            Conferma presenza
+          </span>
+        ) : (
+          <a
+            className="btn btn-primary"
+            href={eventConfig.rsvpUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Conferma presenza
+          </a>
+        )}
+        <CalendarButton />
+      </div>
+
+      <section className="meta">
+        <p className="contact">
+          <span className="value">{contactLine()}</span>
+        </p>
+        <p className="promoters">
+          Il workshop è promosso da {eventConfig.promoters}.
+        </p>
+      </section>
+
+      <footer className="footer">
+        <LogoSitePreview kind="mobilita" />
+        <LogoSitePreview kind="aslam" />
+      </footer>
+    </div>
+  );
+}
