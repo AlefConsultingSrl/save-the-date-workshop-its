@@ -1,9 +1,10 @@
+import { Atmosphere } from "@/components/Atmosphere";
 import { SaveTheDatePage } from "@/components/SaveTheDatePage";
 
 export default function Home() {
   return (
     <>
-      <div className="atmosphere" aria-hidden="true" />
+      <Atmosphere />
       <main>
         <SaveTheDatePage />
       </main>

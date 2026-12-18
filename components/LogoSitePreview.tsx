@@ -52,6 +52,7 @@ export function LogoSitePreview({
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
+    const trigger = triggerRef.current;
     document.body.style.overflow = "hidden";
     document.body.classList.add("site-modal-open");
     closeRef.current?.focus();
@@ -85,7 +86,7 @@ export function LogoSitePreview({
       document.body.style.overflow = previousOverflow;
       document.body.classList.remove("site-modal-open");
       document.removeEventListener("keydown", onKeyDown);
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [open]);
 

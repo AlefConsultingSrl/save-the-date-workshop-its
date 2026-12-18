@@ -6,13 +6,14 @@ import {
   isMobileCalendarDevice,
 } from "@/lib/calendar";
 import { eventConfig } from "@/lib/config";
+import { revealDelay } from "@/lib/reveal";
 
 export function CalendarButton() {
   return (
     <button
       type="button"
       className="btn btn-secondary reveal"
-      style={{ animationDelay: "1.76s" }}
+      style={{ animationDelay: revealDelay(5) }}
       onClick={() => {
         if (isMobileCalendarDevice()) {
           window.location.assign(calendarFilePath);
