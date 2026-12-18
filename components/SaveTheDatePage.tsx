@@ -14,13 +14,23 @@ export function SaveTheDatePage() {
 
   return (
     <div className="page">
-      <h1 className="date">{eventConfig.dateFull}</h1>
+      <h1 className="date reveal" style={{ animationDelay: "0.04s" }}>
+        {eventConfig.dateFull}
+      </h1>
 
-      <h2 className="title">{eventConfig.title}</h2>
+      <h2 className="title reveal" style={{ animationDelay: "0.22s" }}>
+        {eventConfig.title}
+      </h2>
 
-      <p className="subtitle">{eventConfig.subtitle}</p>
+      <p className="subtitle reveal" style={{ animationDelay: "0.4s" }}>
+        {eventConfig.subtitle}
+      </p>
 
-      <section className="details" aria-label="Dettagli evento">
+      <section
+        className="details reveal"
+        aria-label="Dettagli evento"
+        style={{ animationDelay: "0.58s" }}
+      >
         <p className="value location-line">
           <svg
             className="location-icon"
@@ -40,7 +50,11 @@ export function SaveTheDatePage() {
       </section>
 
       <section className="agenda" aria-labelledby="agenda-heading">
-        <h2 id="agenda-heading" className="section-title agenda-heading">
+        <h2
+          id="agenda-heading"
+          className="section-title agenda-heading reveal"
+          style={{ animationDelay: "0.76s" }}
+        >
           <svg
             className="agenda-icon"
             viewBox="0 0 24 24"
@@ -56,8 +70,12 @@ export function SaveTheDatePage() {
           </svg>
           Agenda
         </h2>
-        {agenda.map((item) => (
-          <p key={item.value + item.label} className="detail">
+        {agenda.map((item, index) => (
+          <p
+            key={item.value + item.label}
+            className="detail reveal"
+            style={{ animationDelay: `${0.94 + index * 0.16}s` }}
+          >
             <span className={item.label ? "value" : "label agenda-solo"}>
               {item.value}
             </span>
@@ -76,7 +94,8 @@ export function SaveTheDatePage() {
       <div className="actions">
         {rsvpDisabled ? (
           <span
-            className="btn btn-primary is-disabled"
+            className="btn btn-primary is-disabled reveal"
+            style={{ animationDelay: "1.58s" }}
             aria-disabled="true"
             title="Link di conferma in arrivo"
           >
@@ -84,7 +103,8 @@ export function SaveTheDatePage() {
           </span>
         ) : (
           <a
-            className="btn btn-primary"
+            className="btn btn-primary reveal"
+            style={{ animationDelay: "1.58s" }}
             href={eventConfig.rsvpUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -97,30 +117,48 @@ export function SaveTheDatePage() {
 
       <section className="meta">
         <div className="contact">
-          <p className="value">
+          <p className="value reveal" style={{ animationDelay: "1.94s" }}>
             Point of contact: {eventConfig.contactName}
           </p>
           {eventConfig.contactRole ? (
-            <p className="contact-role">{eventConfig.contactRole}</p>
+            <p
+              className="contact-role reveal"
+              style={{ animationDelay: "2.1s" }}
+            >
+              {eventConfig.contactRole}
+            </p>
           ) : null}
           {eventConfig.contactEmail ? (
             <a
-              className="contact-email"
+              className="contact-email reveal"
+              style={{ animationDelay: "2.26s" }}
               href={`mailto:${eventConfig.contactEmail}`}
             >
               {eventConfig.contactEmail}
             </a>
           ) : null}
         </div>
-        <p className="promoters">
+        <p className="promoters reveal" style={{ animationDelay: "2.42s" }}>
           Il workshop è promosso da {eventConfig.promoters}.
         </p>
       </section>
 
       <footer className="footer">
-        <LogoSitePreview kind="mobilita" />
-        <LogoSitePreview kind="aslam" />
-        <LogoSitePreview kind="acutis" />
+        <LogoSitePreview
+          kind="mobilita"
+          className="reveal"
+          style={{ animationDelay: "2.58s" }}
+        />
+        <LogoSitePreview
+          kind="aslam"
+          className="reveal"
+          style={{ animationDelay: "2.74s" }}
+        />
+        <LogoSitePreview
+          kind="acutis"
+          className="reveal"
+          style={{ animationDelay: "2.9s" }}
+        />
       </footer>
     </div>
   );

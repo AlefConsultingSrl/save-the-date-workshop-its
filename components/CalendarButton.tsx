@@ -11,7 +11,8 @@ export function CalendarButton() {
   return (
     <button
       type="button"
-      className="btn btn-secondary"
+      className="btn btn-secondary reveal"
+      style={{ animationDelay: "1.76s" }}
       onClick={() => {
         if (isMobileCalendarDevice()) {
           window.location.assign(calendarFilePath);

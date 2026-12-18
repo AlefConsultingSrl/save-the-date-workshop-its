@@ -104,7 +104,11 @@ body {
   flex-direction: column;
   align-items: stretch;
   gap: clamp(0.95rem, 2.6vw, 1.45rem);
-  animation: rise 0.7s ease-out both;
+}
+
+.reveal {
+  opacity: 0;
+  animation: rise 0.5s ease-out both;
 }
 
 @keyframes rise {
@@ -155,7 +159,7 @@ body {
 
 .date {
   margin: 0;
-  font-size: clamp(2.8rem, 12vw, 5.75rem);
+  font-size: clamp(3.6rem, 16vw, 7.5rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.02em;
@@ -284,7 +288,7 @@ body {
 }
 
 .contact-role {
-  margin: 0;
+  margin: 0.4rem 0 0;
   font-family: var(--font-body);
   font-size: clamp(1.05rem, 2.6vw, 1.2rem);
   font-weight: 500;
@@ -452,18 +456,57 @@ body {
   display: inline-flex;
 }
 
-.logo-popover {
-  position: absolute;
-  bottom: calc(100% + 0.75rem);
-  left: 50%;
-  z-index: 20;
-  width: min(16rem, calc(100vw - 2rem));
-  transform: translateX(-50%);
-  border-radius: 1rem;
+body.site-modal-open .atmosphere,
+body.site-modal-open .page {
+  filter: blur(12px);
+}
+
+.site-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: max(1.25rem, env(safe-area-inset-top, 0px))
+    max(1.25rem, env(safe-area-inset-right, 0px))
+    max(1.25rem, env(safe-area-inset-bottom, 0px))
+    max(1.25rem, env(safe-area-inset-left, 0px));
+  background: rgba(0, 16, 48, 0.55);
+}
+
+.site-modal {
+  position: relative;
+  width: min(20rem, 100%);
+  display: grid;
+  justify-items: stretch;
+  gap: 0.35rem;
+  padding: 1.35rem 1.15rem 1.2rem;
+  border-radius: 1.25rem;
   border: 1px solid var(--line);
   background: var(--navy);
-  padding: 1rem;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+.site-modal-close {
+  appearance: none;
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.site-modal-close:hover,
+.site-modal-close:focus-visible {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .logo-popover-card {
@@ -504,7 +547,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page {
+  .reveal {
+    opacity: 1;
     animation: none;
   }
 
