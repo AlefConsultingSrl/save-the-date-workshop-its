@@ -10,13 +10,31 @@ export const size = {
 };
 export const contentType = "image/png";
 
+const agenda = [
+  { value: eventConfig.welcome, label: "Welcome coffee" },
+  { value: eventConfig.start, label: "Inizio dei lavori" },
+  { value: eventConfig.lunch, label: "" },
+  { value: eventConfig.end, label: "Conclusione" },
+];
+
+function svgDataUri(svg: string) {
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+
 export default async function Image() {
-  const [hagridExtra, hagridBold, inter, interSemi] = await Promise.all([
-    readFile(join(process.cwd(), "app/fonts/Hagrid-Extrabold.ttf")),
-    readFile(join(process.cwd(), "app/fonts/Hagrid-Bold.ttf")),
-    readFile(join(process.cwd(), "app/fonts/Inter-Regular.ttf")),
-    readFile(join(process.cwd(), "app/fonts/Inter-SemiBold.ttf")),
-  ]);
+  const [hagridExtra, hagridBold, inter, mobilitaSvg, aslamPng] =
+    await Promise.all([
+      readFile(join(process.cwd(), "app/fonts/Hagrid-Extrabold.ttf")),
+      readFile(join(process.cwd(), "app/fonts/Hagrid-Bold.ttf")),
+      readFile(join(process.cwd(), "app/fonts/Inter-Regular.ttf")),
+      readFile(join(process.cwd(), "public/assets/mobilita-logo.svg"), "utf8"),
+      readFile(join(process.cwd(), "public/assets/aslam-logo.png")),
+    ]);
+
+  const mobilitaSrc = svgDataUri(
+    mobilitaSvg.replaceAll("#002169", "#ffffff"),
+  );
+  const aslamSrc = `data:image/png;base64,${aslamPng.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -26,8 +44,8 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "56px 64px",
+          position: "relative",
+          padding: "40px 64px 0",
           background:
             "linear-gradient(160deg, #00144a 0%, #002169 48%, #003a8c 100%)",
           color: "#ffffff",
@@ -36,8 +54,20 @@ export default async function Image() {
         <div
           style={{
             display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "22px",
+          }}
+        >
+          <img src={mobilitaSrc} width={210} height={48} alt="" />
+          <img src={aslamSrc} width={176} height={38} alt="" />
+        </div>
+
+        <div
+          style={{
+            display: "flex",
             flexDirection: "column",
-            gap: "18px",
+            gap: "14px",
           }}
         >
           <div
@@ -45,7 +75,7 @@ export default async function Image() {
               display: "flex",
               fontFamily: "Hagrid",
               fontWeight: 800,
-              fontSize: 84,
+              fontSize: 120,
               lineHeight: 0.95,
               letterSpacing: "-0.03em",
               color: "#fbba00",
@@ -58,7 +88,7 @@ export default async function Image() {
               display: "flex",
               fontFamily: "Hagrid",
               fontWeight: 700,
-              fontSize: 46,
+              fontSize: 42,
               lineHeight: 1.12,
               color: "#ffffff",
               maxWidth: 980,
@@ -71,7 +101,7 @@ export default async function Image() {
               display: "flex",
               fontFamily: "Inter",
               fontWeight: 400,
-              fontSize: 24,
+              fontSize: 22,
               lineHeight: 1.35,
               color: "#fbba00",
               maxWidth: 920,
@@ -84,55 +114,60 @@ export default async function Image() {
         <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
+            flexDirection: "column",
+            gap: "8px",
+            marginTop: "22px",
+            paddingTop: "18px",
             borderTop: "1px solid rgba(255,255,255,0.18)",
-            paddingTop: "24px",
           }}
         >
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
-              gap: "6px",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "Inter",
-                fontWeight: 600,
-                fontSize: 22,
-                color: "#ffffff",
-              }}
-            >
-              {eventConfig.location}
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "Inter",
-                fontWeight: 400,
-                fontSize: 20,
-                color: "rgba(244,248,252,0.72)",
-              }}
-            >
-              {eventConfig.welcome} Welcome coffee — {eventConfig.start} Inizio
-              dei lavori — {eventConfig.end} Conclusione
-            </div>
-          </div>
-          <div
-            style={{
-              display: "flex",
               fontFamily: "Inter",
               fontWeight: 600,
-              fontSize: 20,
-              color: "#009fe3",
+              fontSize: 24,
+              color: "#ffffff",
+              filter: "blur(1.4px)",
+              opacity: 0.88,
             }}
           >
-            {eventConfig.lunch}
+            {eventConfig.location}
           </div>
+          {agenda.map((item, index) => {
+            const blur = 2.6 + index * 1.8;
+            const opacity = 0.72 - index * 0.14;
+            return (
+              <div
+                key={item.value}
+                style={{
+                  display: "flex",
+                  fontFamily: "Inter",
+                  fontWeight: item.label ? 400 : 600,
+                  fontSize: 22,
+                  color: "#f4f8fc",
+                  filter: `blur(${blur}px)`,
+                  opacity,
+                }}
+              >
+                {item.label ? `${item.value} — ${item.label}` : item.value}
+              </div>
+            );
+          })}
         </div>
+
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 240,
+            display: "flex",
+            background:
+              "linear-gradient(to bottom, rgba(0,20,74,0) 0%, rgba(0,33,105,0.45) 48%, rgba(0,20,74,0.92) 100%)",
+          }}
+        />
       </div>
     ),
     {
@@ -155,12 +190,6 @@ export default async function Image() {
           data: inter,
           style: "normal",
           weight: 400,
-        },
-        {
-          name: "Inter",
-          data: interSemi,
-          style: "normal",
-          weight: 600,
         },
       ],
     },
