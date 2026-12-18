@@ -293,10 +293,15 @@ body {
   gap: 0.45rem;
 }
 
+.value.location-line {
+  font-size: clamp(1.45rem, 4.2vw, 2.15rem);
+  line-height: 1.15;
+}
+
 .location-icon {
   flex: none;
-  width: 1.15em;
-  height: 1.15em;
+  width: 1em;
+  height: 1em;
   color: var(--magenta);
 }
 

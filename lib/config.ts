@@ -1,3 +1,5 @@
+export const siteUrl = "https://save-the-date-workshop-its.vercel.app";
+
 export const eventConfig = {
   eyebrow: "Workshop 21-01-27",
   eventName: "Workshop filiera informatica",
