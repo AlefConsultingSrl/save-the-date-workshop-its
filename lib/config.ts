@@ -14,11 +14,12 @@ export const eventConfig = {
   lunch: "Pranzo offerto",
   startISO: "2027-01-21T09:30:00",
   endISO: "2027-01-21T16:30:00",
-  rsvpUrl: "",
-  contactName: "Point of contact",
+  rsvpUrl: "https://forms.gle/94yYm3u4hxxhA9Hd9",
+  contactName: "Michele Fabbrini",
+  contactRole: "Direttore Funzioni Centrali Aslam",
   contactEmail: "",
   contactPhone: "",
-  promoters: "Mobilita Academy",
+  promoters: "Mobilita ITS Academy",
 } as const;
 
 export type EventConfig = typeof eventConfig;

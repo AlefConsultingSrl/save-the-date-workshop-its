@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 
-export type LogoKind = "mobilita" | "alta" | "aslam";
+export type LogoKind = "mobilita" | "alta" | "aslam" | "acutis";
 
 const logos: Record<
   LogoKind,
@@ -26,6 +26,13 @@ const logos: Record<
     width: 180,
     height: 39,
     className: "logo logo-aslam",
+  },
+  acutis: {
+    src: "/assets/acutis-logo.png",
+    alt: "Istituto Tecnico Carlo Acutis",
+    width: 200,
+    height: 68,
+    className: "logo logo-acutis",
   },
 };
 

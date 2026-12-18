@@ -3,11 +3,14 @@ import { LogoSitePreview } from "@/components/LogoSitePreview";
 import { eventConfig } from "@/lib/config";
 
 function contactLine() {
-  return (
-    [eventConfig.contactName, eventConfig.contactEmail, eventConfig.contactPhone]
-      .filter(Boolean)
-      .join(" · ") || "Da definire"
-  );
+  const identity = [eventConfig.contactName, eventConfig.contactRole]
+    .filter(Boolean)
+    .join(", ");
+  const recapiti = [eventConfig.contactEmail, eventConfig.contactPhone]
+    .filter(Boolean)
+    .join(" · ");
+  const main = identity ? `Point of contact: ${identity}` : "Point of contact";
+  return recapiti ? `${main} · ${recapiti}` : main;
 }
 
 export function SaveTheDatePage() {
@@ -115,6 +118,7 @@ export function SaveTheDatePage() {
       <footer className="footer">
         <LogoSitePreview kind="mobilita" />
         <LogoSitePreview kind="aslam" />
+        <LogoSitePreview kind="acutis" />
       </footer>
     </div>
   );

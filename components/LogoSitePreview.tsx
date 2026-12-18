@@ -12,6 +12,10 @@ const sites: Record<LogoKind, { href: string; name: string }> = {
     href: "https://www.aslam.it/",
     name: "ASLAM",
   },
+  acutis: {
+    href: "https://itcarloacutis.it/",
+    name: "Istituto Tecnico Carlo Acutis",
+  },
   alta: {
     href: "https://www.altadigital.it/",
     name: "ALTA",
@@ -19,7 +23,7 @@ const sites: Record<LogoKind, { href: string; name: string }> = {
 };
 
 type LogoSitePreviewProps = {
-  kind: Extract<LogoKind, "mobilita" | "aslam">;
+  kind: Extract<LogoKind, "mobilita" | "aslam" | "acutis">;
 };
 
 export function LogoSitePreview({ kind }: LogoSitePreviewProps) {

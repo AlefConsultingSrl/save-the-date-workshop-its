@@ -134,8 +134,13 @@ body {
   opacity: 0.95;
 }
 
+.logo-acutis {
+  width: clamp(150px, 46vw, 220px);
+}
+
 .logo-mobilita.is-preview,
-.logo-aslam.is-preview {
+.logo-aslam.is-preview,
+.logo-acutis.is-preview {
   width: clamp(120px, 40vw, 160px);
 }
 
