@@ -18,7 +18,7 @@ export const eventConfig = {
   rsvpUrl: "https://forms.gle/94yYm3u4hxxhA9Hd9",
   contactName: "Michele Fabbrini",
   contactRole: "Direttore Funzioni Centrali Aslam",
-  contactEmail: "",
+  contactEmail: "michele.fabbrini@aslam.it",
   contactPhone: "",
   promoters: "Mobilita ITS Academy",
 } as const;

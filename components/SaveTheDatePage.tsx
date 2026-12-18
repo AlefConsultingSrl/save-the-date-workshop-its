@@ -2,17 +2,6 @@ import { CalendarButton } from "@/components/CalendarButton";
 import { LogoSitePreview } from "@/components/LogoSitePreview";
 import { eventConfig } from "@/lib/config";
 
-function contactLine() {
-  const identity = [eventConfig.contactName, eventConfig.contactRole]
-    .filter(Boolean)
-    .join(", ");
-  const recapiti = [eventConfig.contactEmail, eventConfig.contactPhone]
-    .filter(Boolean)
-    .join(" · ");
-  const main = identity ? `Point of contact: ${identity}` : "Point of contact";
-  return recapiti ? `${main} · ${recapiti}` : main;
-}
-
 export function SaveTheDatePage() {
   const agenda = [
     { label: "Welcome coffee", value: eventConfig.welcome },
@@ -107,9 +96,22 @@ export function SaveTheDatePage() {
       </div>
 
       <section className="meta">
-        <p className="contact">
-          <span className="value">{contactLine()}</span>
-        </p>
+        <div className="contact">
+          <p className="value">
+            Point of contact: {eventConfig.contactName}
+          </p>
+          {eventConfig.contactRole ? (
+            <p className="contact-role">{eventConfig.contactRole}</p>
+          ) : null}
+          {eventConfig.contactEmail ? (
+            <a
+              className="contact-email"
+              href={`mailto:${eventConfig.contactEmail}`}
+            >
+              {eventConfig.contactEmail}
+            </a>
+          ) : null}
+        </div>
         <p className="promoters">
           Il workshop è promosso da {eventConfig.promoters}.
         </p>

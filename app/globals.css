@@ -270,11 +270,41 @@ body {
   letter-spacing: 0;
 }
 
-.detail,
-.contact {
+.detail {
   margin: 0;
   display: grid;
   gap: 0.05rem;
+}
+
+.contact {
+  margin: 0;
+  display: grid;
+  justify-items: start;
+  gap: 0.08rem;
+}
+
+.contact-role {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.contact-email {
+  color: var(--yellow);
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 2.6vw, 1.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.contact-email:hover,
+.contact-email:focus-visible {
+  color: var(--white);
 }
 
 .label {
@@ -458,7 +488,7 @@ body {
     flex-wrap: wrap;
   }
 
-  .btn {
+  .actions .btn {
     flex: 1 1 12rem;
   }
 }

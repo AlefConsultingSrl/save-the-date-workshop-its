@@ -53,6 +53,17 @@ export function buildICS(cfg: EventConfig) {
   ].join("\r\n");
 }
 
+export const calendarFilePath = "/workshop-its-21-gennaio-2027.ics";
+
+export function isMobileCalendarDevice() {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  const iOS =
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  return iOS || /Android/i.test(ua);
+}
+
 export function downloadICS(cfg: EventConfig) {
   const blob = new Blob([buildICS(cfg)], {
     type: "text/calendar;charset=utf-8",

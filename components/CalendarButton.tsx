@@ -1,6 +1,10 @@
 "use client";
 
-import { downloadICS } from "@/lib/calendar";
+import {
+  calendarFilePath,
+  downloadICS,
+  isMobileCalendarDevice,
+} from "@/lib/calendar";
 import { eventConfig } from "@/lib/config";
 
 export function CalendarButton() {
@@ -8,7 +12,13 @@ export function CalendarButton() {
     <button
       type="button"
       className="btn btn-secondary"
-      onClick={() => downloadICS(eventConfig)}
+      onClick={() => {
+        if (isMobileCalendarDevice()) {
+          window.location.assign(calendarFilePath);
+          return;
+        }
+        downloadICS(eventConfig);
+      }}
     >
       Aggiungi al calendario
     </button>
