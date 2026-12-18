@@ -17,7 +17,7 @@ export function SaveTheDatePage() {
   const agenda = [
     { label: "Welcome coffee", value: eventConfig.welcome },
     { label: "Inizio dei lavori", value: eventConfig.start },
-    { label: "", value: eventConfig.lunch },
+    { label: eventConfig.lunch, value: eventConfig.lunchTime },
     { label: "Conclusione", value: eventConfig.end },
   ];
 

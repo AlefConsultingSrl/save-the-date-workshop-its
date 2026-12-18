@@ -27,7 +27,7 @@ export function buildICS(cfg: EventConfig) {
     cfg.subtitle,
     `Welcome coffee: ${cfg.welcome}`,
     `Inizio: ${cfg.start}`,
-    cfg.lunch,
+    `${cfg.lunch}: ${cfg.lunchTime}`,
     `Conclusione: ${cfg.end}`,
   ].join("\\n");
 

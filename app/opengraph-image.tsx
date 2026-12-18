@@ -13,7 +13,7 @@ export const contentType = "image/png";
 const agenda = [
   { value: eventConfig.welcome, label: "Welcome coffee" },
   { value: eventConfig.start, label: "Inizio dei lavori" },
-  { value: eventConfig.lunch, label: "" },
+  { value: eventConfig.lunchTime, label: eventConfig.lunch },
   { value: eventConfig.end, label: "Conclusione" },
 ];
 
