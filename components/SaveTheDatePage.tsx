@@ -63,6 +63,27 @@ export function SaveTheDatePage() {
             />
           </svg>
           <span>{eventConfig.location}</span>
+          <a
+            className="directions-link"
+            href={eventConfig.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              className="directions-icon"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5L14 14.5z"
+              />
+            </svg>
+            Indicazioni
+          </a>
         </p>
       </section>
 

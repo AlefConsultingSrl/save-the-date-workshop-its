@@ -10,6 +10,7 @@ export const eventConfig = {
     "Workshop per raccogliere idee e punti di vista, allo scopo di rendere più innovativa l’offerta della filiera formativa Tech, che vede coinvolte l’Istituto Tecnico Carlo Acutis e Mobilita ITS Academy",
   dateFull: "21.01.2027",
   location: "Via Amoretti 78, Milano",
+  mapsUrl: "https://maps.app.goo.gl/sVvMJmZAtKzF9bBs7",
   welcome: "9.30",
   start: "10.00",
   lunchTime: "13.00",
