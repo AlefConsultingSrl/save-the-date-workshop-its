@@ -191,15 +191,40 @@ body {
   font-family: var(--font-body);
   font-size: clamp(1.1rem, 2.8vw, 1.35rem);
   font-weight: 500;
-  line-height: 1.12;
+  line-height: 1.28;
   color: var(--yellow);
   max-width: 42ch;
 }
 
 .subtitle strong {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-display);
   font-size: 0.9em;
   font-weight: 700;
+  line-height: 1;
+}
+
+.subtitle strong::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: underline-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+}
+
+@keyframes underline-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .section-title {
@@ -593,6 +618,11 @@ body.calendar-modal-open .page {
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
+    animation: none;
+  }
+
+  .subtitle strong::after {
+    transform: scaleX(1);
     animation: none;
   }
 
