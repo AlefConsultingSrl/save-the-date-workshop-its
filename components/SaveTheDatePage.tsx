@@ -24,7 +24,14 @@ export function SaveTheDatePage() {
       </h2>
 
       <p className="subtitle reveal" style={{ animationDelay: revealDelay(2) }}>
-        {eventConfig.subtitle}
+        {eventConfig.subtitle.startsWith("Workshop") ? (
+          <>
+            <strong>Workshop</strong>
+            {eventConfig.subtitle.slice("Workshop".length)}
+          </>
+        ) : (
+          eventConfig.subtitle
+        )}
       </p>
 
       <section
