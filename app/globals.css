@@ -127,6 +127,8 @@ body {
   display: block;
   height: auto;
   object-fit: contain;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .logo-mobilita {
@@ -141,12 +143,6 @@ body {
 
 .logo-acutis {
   width: min(100%, 220px);
-}
-
-.logo-mobilita.is-preview,
-.logo-aslam.is-preview,
-.logo-acutis.is-preview {
-  width: clamp(120px, 40vw, 160px);
 }
 
 .eyebrow {
@@ -446,16 +442,15 @@ body {
 }
 
 .logo-trigger {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 0.25rem;
-  cursor: pointer;
-  border-radius: 0.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 .logo-trigger:focus-visible {
@@ -472,8 +467,6 @@ body {
   justify-content: center;
 }
 
-body.site-modal-open .atmosphere,
-body.site-modal-open .page,
 body.calendar-modal-open .atmosphere,
 body.calendar-modal-open .page {
   filter: blur(12px);
@@ -525,22 +518,6 @@ body.calendar-modal-open .page {
 .site-modal-close:focus-visible {
   border-color: var(--white);
   background: rgba(255, 255, 255, 0.08);
-}
-
-.logo-popover-card {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 0.75rem;
-  padding: 0.5rem 0;
-  background: transparent;
-}
-
-.logo-popover-name {
-  margin: 0 0 0.75rem;
-  text-align: center;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--white);
 }
 
 .calendar-modal {

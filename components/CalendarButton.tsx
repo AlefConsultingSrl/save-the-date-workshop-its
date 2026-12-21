@@ -174,7 +174,7 @@ export function CalendarButton() {
                     onClick={addToAppleCalendar}
                   >
                     <AppleCalendarIcon />
-                    <span>Calendario Apple</span>
+                    <span>Calendario</span>
                   </a>
                 </div>
               </div>

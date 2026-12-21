@@ -52,6 +52,7 @@ export function Logo({ kind, className, preview }: LogoProps) {
       width={logo.width}
       height={logo.height}
       decoding="async"
+      draggable={false}
       className={cn(logo.className, preview && "is-preview", className)}
     />
   );

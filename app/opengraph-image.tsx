@@ -32,7 +32,11 @@ export default async function Image() {
     ]);
 
   const mobilitaSrc = svgDataUri(
-    mobilitaSvg.replaceAll("#002169", "#ffffff"),
+    mobilitaSvg
+      .replaceAll("#002169", "#ffffff")
+      .replaceAll("#009fe3", "#ffffff")
+      .replaceAll("#fbba00", "#ffffff")
+      .replaceAll("#e6007e", "#ffffff"),
   );
   const acutisSrc = `data:image/png;base64,${acutisPng.toString("base64")}`;
 

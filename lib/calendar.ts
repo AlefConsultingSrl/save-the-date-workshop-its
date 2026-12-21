@@ -53,10 +53,6 @@ export function buildICS(cfg: EventConfig) {
   ].join("\r\n");
 }
 
-function toLocalStamp(isoLocal: string) {
-  return isoLocal.replace(/[-:]/g, "").slice(0, 15);
-}
-
 export function googleCalendarUrl(cfg: EventConfig) {
   const details = [
     cfg.subtitle,
@@ -67,15 +63,13 @@ export function googleCalendarUrl(cfg: EventConfig) {
   ].join("\n");
 
   const params = new URLSearchParams({
-    action: "TEMPLATE",
     text: cfg.title,
-    dates: `${toLocalStamp(cfg.startISO)}/${toLocalStamp(cfg.endISO)}`,
-    ctz: "Europe/Rome",
+    dates: `${localRomeToUTCStamp(cfg.startISO)}/${localRomeToUTCStamp(cfg.endISO)}`,
     details,
     location: cfg.location,
   });
 
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  return `https://calendar.google.com/calendar/u/0/r/eventedit?${params.toString()}`;
 }
 
 export const calendarFilePath = "/workshop-its-21-gennaio-2027.ics";
