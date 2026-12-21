@@ -1,4 +1,4 @@
-import type { EventConfig } from "./config";
+import { siteUrl, type EventConfig } from "./config";
 
 function pad(n: number) {
   return String(n).padStart(2, "0");
@@ -22,14 +22,20 @@ function localRomeToUTCStamp(isoLocal: string) {
   return toUTCStamp(new Date(`${isoLocal}+01:00`));
 }
 
-export function buildICS(cfg: EventConfig) {
-  const description = [
+function eventNotes(cfg: EventConfig) {
+  return [
     cfg.subtitle,
     `Welcome coffee: ${cfg.welcome}`,
     `Inizio: ${cfg.start}`,
     `${cfg.lunch}: ${cfg.lunchTime}`,
-    `Conclusione: ${cfg.end}`,
-  ].join("\\n");
+    `Fine dei lavori: ${cfg.end}`,
+    "",
+    siteUrl,
+  ];
+}
+
+export function buildICS(cfg: EventConfig) {
+  const description = eventNotes(cfg).join("\\n");
 
   const dtStart = localRomeToUTCStamp(cfg.startISO);
   const dtEnd = localRomeToUTCStamp(cfg.endISO);
@@ -45,7 +51,7 @@ export function buildICS(cfg: EventConfig) {
     `DTSTAMP:${toUTCStamp(new Date())}`,
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,
-    `SUMMARY:${cfg.title.replace(/\n/g, " ")}`,
+    `SUMMARY:${cfg.calendarTitle.replace(/\n/g, " ")}`,
     `DESCRIPTION:${description}`,
     `LOCATION:${cfg.location}`,
     "END:VEVENT",
@@ -54,16 +60,10 @@ export function buildICS(cfg: EventConfig) {
 }
 
 export function googleCalendarUrl(cfg: EventConfig) {
-  const details = [
-    cfg.subtitle,
-    `Welcome coffee: ${cfg.welcome}`,
-    `Inizio: ${cfg.start}`,
-    `${cfg.lunch}: ${cfg.lunchTime}`,
-    `Conclusione: ${cfg.end}`,
-  ].join("\n");
+  const details = eventNotes(cfg).join("\n");
 
   const params = new URLSearchParams({
-    text: cfg.title,
+    text: cfg.calendarTitle,
     dates: `${localRomeToUTCStamp(cfg.startISO)}/${localRomeToUTCStamp(cfg.endISO)}`,
     details,
     location: cfg.location,

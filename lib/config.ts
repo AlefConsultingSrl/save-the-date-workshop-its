@@ -4,6 +4,8 @@ export const eventConfig = {
   eyebrow: "Workshop 21-01-27",
   eventName: "Workshop filiera informatica",
   title: "Quale profilo per il nuovo ITS della filiera informatica?",
+  calendarTitle:
+    'Workshop "Quale profilo per il nuovo ITS della filiera informatica?"',
   subtitle:
     "Workshop per raccogliere idee e punti di vista, allo scopo di rendere più innovativa l’offerta della filiera formativa Tech, che vede coinvolte l’Istituto Tecnico Carlo Acutis e Mobilita ITS Academy",
   dateFull: "21.01.2027",

@@ -8,7 +8,7 @@ export function SaveTheDatePage() {
     { label: "Welcome coffee", value: eventConfig.welcome },
     { label: "Inizio dei lavori", value: eventConfig.start },
     { label: eventConfig.lunch, value: eventConfig.lunchTime },
-    { label: "Conclusione", value: eventConfig.end },
+    { label: "fine dei lavori", value: eventConfig.end },
   ];
 
   const rsvpDisabled = !eventConfig.rsvpUrl;
