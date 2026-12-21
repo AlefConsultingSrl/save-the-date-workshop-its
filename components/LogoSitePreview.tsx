@@ -10,27 +10,21 @@ import {
 import { createPortal } from "react-dom";
 import { Logo, type LogoKind } from "@/components/primitives/Logo";
 
-const sites: Record<LogoKind, { href: string; name: string }> = {
+type PreviewKind = Extract<LogoKind, "mobilita" | "acutis">;
+
+const sites: Record<PreviewKind, { href: string; name: string }> = {
   mobilita: {
     href: "https://www.mobilitacademy.it/",
     name: "Mobilita ITS Academy",
-  },
-  aslam: {
-    href: "https://www.aslam.it/",
-    name: "ASLAM",
   },
   acutis: {
     href: "https://itcarloacutis.it/",
     name: "Istituto Tecnico Carlo Acutis",
   },
-  alta: {
-    href: "https://www.altadigital.it/",
-    name: "ALTA",
-  },
 };
 
 type LogoSitePreviewProps = {
-  kind: Extract<LogoKind, "mobilita" | "aslam" | "acutis">;
+  kind: PreviewKind;
   className?: string;
   style?: CSSProperties;
 };

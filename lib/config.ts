@@ -5,9 +5,9 @@ export const eventConfig = {
   eventName: "Workshop filiera informatica",
   title: "Quale profilo per il nuovo ITS della filiera informatica?",
   subtitle:
-    "Workshop per raccogliere idee e punti di vista, allo scopo di rendere più innovativa l’offerta formativa di Mobilita",
+    "Workshop per raccogliere idee e punti di vista, allo scopo di rendere più innovativa l’offerta della filiera formativa Tech, che vede coinvolte l’Istituto Tecnico Carlo Acutis e Mobilita ITS Academy",
   dateFull: "21.01.2027",
-  location: "Luogo da definire",
+  location: "Via Amoretti 78, Milano",
   welcome: "9.30",
   start: "10.00",
   lunchTime: "13.00",
@@ -19,7 +19,7 @@ export const eventConfig = {
   contactName: "Michele Fabbrini",
   contactRole: "Direttore Funzioni Centrali Aslam",
   contactEmail: "michele.fabbrini@aslam.it",
-  contactPhone: "",
+  contactPhone: "+39 345 453 0448",
   promoters: "Mobilita ITS Academy",
 } as const;
 

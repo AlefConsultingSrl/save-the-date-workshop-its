@@ -130,7 +130,7 @@ body {
 }
 
 .logo-mobilita {
-  width: clamp(140px, 38vw, 200px);
+  width: min(100%, 200px);
   filter: brightness(0) invert(1);
 }
 
@@ -140,7 +140,7 @@ body {
 }
 
 .logo-acutis {
-  width: clamp(150px, 46vw, 220px);
+  width: min(100%, 220px);
 }
 
 .logo-mobilita.is-preview,
@@ -297,7 +297,8 @@ body {
   color: var(--ink);
 }
 
-.contact-email {
+.contact-email,
+.contact-phone {
   color: var(--yellow);
   font-family: var(--font-body);
   font-size: clamp(1.05rem, 2.6vw, 1.2rem);
@@ -307,8 +308,14 @@ body {
   text-underline-offset: 0.18em;
 }
 
+.contact-phone {
+  margin-top: 0.18rem;
+}
+
 .contact-email:hover,
-.contact-email:focus-visible {
+.contact-email:focus-visible,
+.contact-phone:hover,
+.contact-phone:focus-visible {
   color: var(--white);
 }
 
@@ -432,10 +439,10 @@ body {
   padding-top: 1.1rem;
   border-top: 1px solid var(--line);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: clamp(0.75rem, 4vw, 1.5rem);
 }
 
 .logo-trigger {
@@ -445,6 +452,10 @@ body {
   padding: 0.25rem;
   cursor: pointer;
   border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
 }
 
 .logo-trigger:focus-visible {
@@ -454,11 +465,17 @@ body {
 
 .logo-preview {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 220px;
+  justify-content: center;
 }
 
 body.site-modal-open .atmosphere,
-body.site-modal-open .page {
+body.site-modal-open .page,
+body.calendar-modal-open .atmosphere,
+body.calendar-modal-open .page {
   filter: blur(12px);
 }
 
@@ -524,6 +541,49 @@ body.site-modal-open .page {
   font-size: 0.95rem;
   font-weight: 700;
   color: var(--white);
+}
+
+.calendar-modal {
+  width: min(22.5rem, 100%);
+  padding-top: 1.55rem;
+}
+
+.calendar-modal-title {
+  margin: 0.35rem 1.6rem 0.85rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.calendar-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+}
+
+.calendar-choice {
+  appearance: none;
+  display: grid;
+  justify-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--white);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.calendar-choice:hover,
+.calendar-choice:focus-visible {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (min-width: 640px) {

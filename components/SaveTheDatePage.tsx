@@ -138,6 +138,15 @@ export function SaveTheDatePage() {
               {eventConfig.contactEmail}
             </a>
           ) : null}
+          {eventConfig.contactPhone ? (
+            <a
+              className="contact-phone reveal"
+              style={{ animationDelay: revealDelay(6) }}
+              href={`tel:${eventConfig.contactPhone.replace(/\s/g, "")}`}
+            >
+              {eventConfig.contactPhone}
+            </a>
+          ) : null}
         </div>
         <p className="promoters reveal" style={{ animationDelay: revealDelay(7) }}>
           Il workshop è promosso da {eventConfig.promoters}.
@@ -147,11 +156,6 @@ export function SaveTheDatePage() {
       <footer className="footer">
         <LogoSitePreview
           kind="mobilita"
-          className="reveal"
-          style={{ animationDelay: revealDelay(8) }}
-        />
-        <LogoSitePreview
-          kind="aslam"
           className="reveal"
           style={{ animationDelay: revealDelay(8) }}
         />

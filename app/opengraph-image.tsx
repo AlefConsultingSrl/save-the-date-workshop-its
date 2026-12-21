@@ -22,20 +22,18 @@ function svgDataUri(svg: string) {
 }
 
 export default async function Image() {
-  const [hagridExtra, hagridBold, inter, mobilitaSvg, aslamPng, acutisPng] =
+  const [hagridExtra, hagridBold, inter, mobilitaSvg, acutisPng] =
     await Promise.all([
       readFile(join(process.cwd(), "app/fonts/Hagrid-Extrabold.ttf")),
       readFile(join(process.cwd(), "app/fonts/Hagrid-Bold.ttf")),
       readFile(join(process.cwd(), "app/fonts/Inter-Regular.ttf")),
       readFile(join(process.cwd(), "public/assets/mobilita-logo.svg"), "utf8"),
-      readFile(join(process.cwd(), "public/assets/aslam-logo.png")),
       readFile(join(process.cwd(), "public/assets/acutis-logo.png")),
     ]);
 
   const mobilitaSrc = svgDataUri(
     mobilitaSvg.replaceAll("#002169", "#ffffff"),
   );
-  const aslamSrc = `data:image/png;base64,${aslamPng.toString("base64")}`;
   const acutisSrc = `data:image/png;base64,${acutisPng.toString("base64")}`;
 
   return new ImageResponse(
@@ -63,7 +61,6 @@ export default async function Image() {
           }}
         >
           <img src={mobilitaSrc} width={190} height={43} alt="" />
-          <img src={aslamSrc} width={150} height={33} alt="" />
           <img src={acutisSrc} width={168} height={57} alt="" />
         </div>
 
