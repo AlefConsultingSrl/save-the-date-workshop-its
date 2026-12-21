@@ -50,7 +50,7 @@
   --pad-r: max(1.25rem, env(safe-area-inset-right, 0px));
   --pad-t: max(1.5rem, env(safe-area-inset-top, 0px));
   --pad-b: max(2rem, env(safe-area-inset-bottom, 0px));
-  --content: min(42rem, 100%);
+  --content: min(47rem, 100%);
 }
 
 *,
@@ -184,6 +184,12 @@ body {
   line-height: 1.15;
   letter-spacing: -0.01em;
   color: var(--white);
+}
+
+@media (min-width: 760px) {
+  .title-line {
+    display: block;
+  }
 }
 
 .subtitle {

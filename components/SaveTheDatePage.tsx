@@ -8,7 +8,7 @@ export function SaveTheDatePage() {
     { label: "Welcome coffee", value: eventConfig.welcome },
     { label: "Inizio dei lavori", value: eventConfig.start },
     { label: eventConfig.lunch, value: eventConfig.lunchTime },
-    { label: "fine dei lavori", value: eventConfig.end },
+    { label: "Fine dei lavori", value: eventConfig.end },
   ];
 
   const rsvpDisabled = !eventConfig.rsvpUrl;
@@ -20,7 +20,16 @@ export function SaveTheDatePage() {
       </h1>
 
       <h2 className="title reveal" style={{ animationDelay: revealDelay(1) }}>
-        {eventConfig.title}
+        {eventConfig.title.startsWith("Quale profilo per il nuovo") ? (
+          <>
+            Quale profilo per il nuovo{" "}
+            <span className="title-line">
+              {eventConfig.title.slice("Quale profilo per il nuovo".length).trim()}
+            </span>
+          </>
+        ) : (
+          eventConfig.title
+        )}
       </h2>
 
       <p className="subtitle reveal" style={{ animationDelay: revealDelay(2) }}>

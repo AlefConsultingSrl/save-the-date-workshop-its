@@ -14,7 +14,7 @@ const agenda = [
   { value: eventConfig.welcome, label: "Welcome coffee" },
   { value: eventConfig.start, label: "Inizio dei lavori" },
   { value: eventConfig.lunchTime, label: eventConfig.lunch },
-  { value: eventConfig.end, label: "fine dei lavori" },
+  { value: eventConfig.end, label: "Fine dei lavori" },
 ];
 
 function svgDataUri(svg: string) {

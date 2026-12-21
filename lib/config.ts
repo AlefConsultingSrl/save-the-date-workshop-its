@@ -13,7 +13,7 @@ export const eventConfig = {
   welcome: "9.30",
   start: "10.00",
   lunchTime: "13.00",
-  lunch: "Pranzo offerto",
+  lunch: "Light lunch",
   end: "17.00",
   startISO: "2027-01-21T09:30:00",
   endISO: "2027-01-21T17:00:00",
